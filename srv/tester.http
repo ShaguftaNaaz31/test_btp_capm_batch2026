@@ -1,0 +1,143 @@
+###1
+http://localhost:4004/odata/v4/MyService/anubhav(name='Anubhav')
+
+###2
+http://localhost:4004/odata/v4/CatalogService
+
+###3
+http://localhost:4004/odata/v4/CatalogService/$metadata
+
+###4
+http://localhost:4004/odata/v4/CatalogService/EmployeeSet
+Authorization: Basic anubhav:Welcome1
+
+###4
+http://localhost:4004/odata/v4/CatalogService/EmployeeSet?$select=ID,nameFirst,nameLast,sex,email
+
+###5
+http://localhost:4004/odata/v4/CatalogService/EmployeeSet/$count
+
+###6
+http://localhost:4004/odata/v4/CatalogService/EmployeeSet?$top=2&$skip=2&$select=ID,nameFirst,nameLast
+
+###7
+http://localhost:4004/odata/v4/CatalogService/EmployeeSet/02BD2137-0890-1EEA-A6C2-BB55C197E7FB
+
+###8
+http://localhost:4004/odata/v4/CatalogService/EmployeeSet(ID='02BD2137-0890-1EEA-A6C2-BB55C197E7FB')
+
+###9
+http://localhost:4004/odata/v4/CatalogService/EmployeeSet?$filter=bankName eq 'My Bank of San Francisco'&$top=2
+
+###10
+http://localhost:4004/odata/v4/CatalogService/EmployeeSet?$filter=contains(nameFirst,'Su')
+
+###11
+http://localhost:4004/odata/v4/CatalogService/EmployeeSet?$orderby=salaryAmount desc&$top=5
+
+###12
+http://localhost:4004/odata/v4/CatalogService/EmployeeSet
+
+###19
+POST http://localhost:4004/odata/v4/CatalogService/EmployeeSet
+Content-Type: application/json
+Authorization: Basic ananya:ananya
+
+{
+  "nameFirst": "Christiano",
+  "nameMiddle": null,
+  "nameLast": "Ronaldo",
+  "nameInitials": null,
+  "sex": "M",
+  "language": "E",
+  "phoneNumber": null,
+  "email": "christiano@sap.com",
+  "loginName": "RONALDOCH",
+  "Currency_code": "EUR",
+  "salaryAmount": 1000000,
+  "accountNumber": "7766554431",
+  "bankId": "121000",
+  "bankName": "My Bank of San Scotland"
+}
+
+###20
+PATCH http://localhost:4004/odata/v4/CatalogService/EmployeeSet(ID='356f0238-6fdf-43fd-b4ed-90354b32bade')
+Content-Type: application/json
+
+{
+    "salaryAmount": 1999999
+}
+
+###21
+DELETE http://localhost:4004/odata/v4/CatalogService/EmployeeSet(ID='356f0238-6fdf-43fd-b4ed-90354b32bade')
+
+##########----------------------------------------------------------
+
+###13
+http://localhost:4004/odata/v4/CatalogService/PurchaseOrderSet
+
+###14
+http://localhost:4004/odata/v4/CatalogService/PurchaseOrderSet/74867AD200E41EDBA5D8B0C98DC30052
+
+###15
+http://localhost:4004/odata/v4/CatalogService/PurchaseOrderSet/74867AD200E41EDBA5D8B0C98DC30052/Items
+
+###16
+http://localhost:4004/odata/v4/CatalogService/PurchaseOrderSet/74867AD200E41EDBA5D8B0C98DC30052?$expand=Items
+
+
+###17
+http://localhost:4004/odata/v4/CDSService/ProductSet/74867AD200E41EDBA5D8B06B26EBE052?$expand=To_Items
+
+###18
+http://localhost:4004/odata/v4/CDSService/ProductSet/74867AD200E41EDBA5D8B06B26EBE052?$expand=To_Items($filter=TaxAmount le 500)
+
+###22
+POST http://localhost:4004/odata/v4/CatalogService/PurchaseOrderSet
+Content-Type: application/json
+
+{
+  "CURRENCY_code": "EUR",
+  "GROSS_AMOUNT": 4467.94,
+  "NET_AMOUNT": 3754.57,
+  "TAX_AMOUNT": 713.37,
+  "NODE_KEY": "74867AD200E41EDBA5D8B0C98DC30666",
+  "PO_ID": "300055555",
+  "PARTNER_GUID_NODE_KEY": "74867AD200E41EDBA5D8B06885AB8052",
+  "LIFECYCLE_STATUS": "N",
+  "OVERALL_STATUS": "P",
+  "NOTE": "Example for Deep Insert",
+  "Items": [
+    {
+      "CURRENCY_code": "EUR",
+      "GROSS_AMOUNT": 107.08,
+      "NET_AMOUNT": 89.98,
+      "TAX_AMOUNT": 17.1,
+      "NODE_KEY": "74867AD200E41EDBA5D8B0CBD35E6061",
+      "PO_ITEM_POS": 10,
+      "PRODUCT_GUID_NODE_KEY": "74867AD200E41EDBA5D8B06B26F6E052"
+    },
+    {
+      "CURRENCY_code": "EUR",
+      "GROSS_AMOUNT": 95.08,
+      "NET_AMOUNT": 79.9,
+      "TAX_AMOUNT": 15.18,
+      "NODE_KEY": "74867AD200E41EDBA5D8B0CBD35E6062",
+      "PO_ITEM_POS": 20,
+      "PRODUCT_GUID_NODE_KEY": "74867AD200E41EDBA5D8B06B26F14052"
+    }
+  ]
+}
+
+###23
+http://localhost:4004/odata/v4/CatalogService/PurchaseOrderSet/74867AD200E41EDBA5D8B0C98DC30666?$expand=Items
+
+
+###24
+http://localhost:4004/odata/v4/CatalogService/getLargestOrder
+
+###25
+POST http://localhost:4004/odata/v4/CatalogService/PurchaseOrderSet/74867AD200E41EDBA5D8B0C98DC30052/boost
+Content-Type: application/json
+
+{}
