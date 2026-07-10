@@ -28,49 +28,39 @@ service CatalogService @(
      // @Capabilities: {Deletable: false}
 
      entity PurchaseOrderSet @(
-          restrict                    : [
-               {
-                    grant: ['READ'],
-                    to   : 'Viewer'
-               },
-               {
-                    grant: [
-                         'WRITE',
-                         'DELETE'
-                    ],
-                    to   : 'Editor'
-               }
-          ],
+          // restrict                    : [
+          //      {
+          //           grant: ['READ'],
+          //           to   : 'Viewer'
+          //      },
+          //      {
+          //           grant: [
+          //                'WRITE',
+          //                'DELETE'
+          //           ],
+          //           to   : 'Editor'
+          //      }
+          // ],
           odata.draft.enabled         : true,
           Common.DefaultValuesFunction: 'getDefaultValue'
      )                         as
           projection on transaction.purchaseorder {
                *,
                case
-                    OVERALL_STATUS
-                    when 'A'
-                         then 'Approved'
-                    when 'X'
-                         then 'Rejected'
-                    when 'P'
-                         then 'Pending'
-                    when 'D'
-                         then 'Delivered'
+                    when OVERALL_STATUS = 'A' then 'Approved'
+                    when OVERALL_STATUS = 'X' then 'Rejected'
+                    when OVERALL_STATUS = 'P' then 'Pending'
+                    when OVERALL_STATUS = 'D' then 'Delivered'
                     else 'Unknown'
                end as OverallStatus : String(10),
 
                case
-                    OVERALL_STATUS
-                    when 'A'
-                         then '3'
-                    when 'X'
-                         then '1'
-                    when 'P'
-                         then '2'
-                    when 'D'
-                         then '3'
+                    when OVERALL_STATUS = 'A' then '3'
+                    when OVERALL_STATUS = 'X' then '1'
+                    when OVERALL_STATUS = 'P' then '2'
+                    when OVERALL_STATUS = 'D' then '3'
                     else 0
-               end as IconColor     : Integer
+               end as IconColor : Integer
           }
           actions {
 
