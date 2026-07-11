@@ -17,6 +17,7 @@ modules:
     parameters:
       instances: 1
       buildpack: nodejs_buildpack
+      memory: 256M
     build-parameters:
       builder: npm-ci
     requires:
@@ -34,6 +35,7 @@ modules:
     parameters:
       instances: 1
       buildpack: nodejs_buildpack
+      memory: 512M
     build-parameters:
       builder: npm-ci
     provides:
@@ -48,6 +50,7 @@ modules:
     path: gen/db
     parameters:
       buildpack: nodejs_buildpack
+      memory: 512M
     requires:
       - name: mycapapp-db
 resources:
