@@ -11,7 +11,7 @@ service CatalogService @(
      entity EmployeeSet @(restrict: [
           {
                grant: ['READ'],
-               to   : 'Viewer',
+               to   : 'Display',
                where: 'bankName = $user.spiderman'
           },
           {
@@ -19,7 +19,7 @@ service CatalogService @(
                     'WRITE',
                     'DELETE'
                ],
-               to   : 'Editor'
+               to   : 'Edit'
           }
      ])                        as projection on master.employee;
 
@@ -28,19 +28,19 @@ service CatalogService @(
      // @Capabilities: {Deletable: false}
 
      entity PurchaseOrderSet @(
-          // restrict                    : [
-          //      {
-          //           grant: ['READ'],
-          //           to   : 'Viewer'
-          //      },
-          //      {
-          //           grant: [
-          //                'WRITE',
-          //                'DELETE'
-          //           ],
-          //           to   : 'Editor'
-          //      }
-          // ],
+          restrict                    : [
+               {
+                    grant: ['READ'],
+                    to   : 'Display'
+               },
+               {
+                    grant: [
+                         'WRITE',
+                         'DELETE'
+                    ],
+                    to   : 'Edit'
+               }
+          ],
           odata.draft.enabled         : true,
           Common.DefaultValuesFunction: 'getDefaultValue'
      )                         as
