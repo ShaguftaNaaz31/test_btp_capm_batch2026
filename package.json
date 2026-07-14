@@ -4,6 +4,7 @@
   "dependencies": {
     "@cap-js-community/odata-v2-adapter": "^1.15.12",
     "@cap-js/asyncapi": "^1.1.0",
+    "@cap-js/attachments": "^3.13.1",
     "@cap-js/db-service": "^3.0.1",
     "@cap-js/hana": "^3.0.1",
     "@cap-js/openapi": "^1.5.0",
@@ -38,7 +39,8 @@
             "anubhav": {
               "password": "Welcome1",
               "roles": [
-                "Viewer"
+                "Display",
+                "Edit"
               ],
               "attr": {
                 "spiderman": [

@@ -5,6 +5,7 @@ using {
     cuid,
     Currency
 } from '@sap/cds/common';
+using { Attachments } from '@cap-js/attachments';
 
 
 context master {
@@ -91,6 +92,7 @@ context transaction {
             NOTE             : String(100) @(title : '{i18n>NOTE}');
             Items            : Composition of many poitems
                                    on Items.PARENT_KEY = $self @(title : '{i18n>PO_ITEM_KEY}');
+            attachments: Composition of many Attachments;
     }
 
     entity poitems : common.Amount, cuid {
